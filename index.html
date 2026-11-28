@@ -3909,7 +3909,9 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
       if(!lot && rE.closest('#pane-book')) lot=bLot||LOTS[0];
       if(!lot) lot=LOTS[0];
       // ROUTE 拦截（Amanda 11-27）：登录+有卡+没用过试用 → 先给一键开试用；每次会话只拦一次；拒绝/开通后直接 planner
-      if(authed && SAVED && trialFresh && !rpShown){
+      // 成功页上不拦（试用卡就在上面，同屏不重复推销）；成功页之外拦一次
+      var onSuccess = (cur===4) || (rE.closest('#pane-book') && bStepN===5);
+      if(authed && SAVED && trialFresh && !rpShown && !onSuccess){
         rpLot=lot; rpShown=true; rpPaint(lot); document.getElementById('rPitch').hidden=false; return;
       }
       var ru='https://truckerpath.com/truck-route-planner/result?d='+encodeURIComponent(lot.addr||lot.n);
