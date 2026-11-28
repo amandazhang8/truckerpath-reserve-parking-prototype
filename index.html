@@ -713,6 +713,9 @@ td input::placeholder{color:var(--ink-5)}
 .gal0{aspect-ratio:16/7;border-radius:11px;background:var(--surf);border:1px dashed var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink-3);font-size:12px;position:relative;overflow:hidden}
 .ph0img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph0tag{position:absolute;left:12px;bottom:12px;z-index:1;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:5px 10px;font-size:11px;font-weight:600;color:var(--ink-3)}
+.onlyph{display:none}
+.stage:not(.phone) .onlyph{display:none}
+.stage.phone .onlyph{display:block}
 .stb{display:inline-flex;flex-direction:column;align-items:center;background:#011932;color:#fff;border-radius:8px;padding:5px 14px;line-height:1.15;cursor:pointer}
 /* 按设备出：桌面=二维码+发短信（商店徽章点不到手机上，不放）；手机网页=官方徽章（点=直接进商店装），二维码/发短信藏 */
 body[data-dev="desk"] .stb{display:none}
@@ -1275,7 +1278,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
                   <div class="srow" id="bOutR"><span>Check-Out</span><span id="bOutV">Sat, Nov 21 · 3:30 PM PST</span></div>
                   <div class="srow"><span>Total Paid</span><span class="n" id="bPaid">$21.65</span></div>
                   <div class="srow"><span>Cancel</span><span style="color:var(--ink-2)"><span id="bCanx2">free up to 2 hours before check-in</span> · <a class="lk" data-cxgo>Cancel booking</a></span></div></div></details>
-                <button class="saverow bkline" id="bBkLine" hidden data-go="6"><span class="hrt"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 6v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg></span><span class="sv1"><b>View My Order</b><em>Gate code <span class="gc">4417</span> · <span id="bBkWhen">Fri, Nov 20 → Sat, Nov 21</span></em></span><span class="chev">›</span></button>
+                
               </div><div class="bk-ft"><button class="cta gh" data-go="5">View in Orders →</button></div>
               </div>
             </div>
@@ -1529,11 +1532,11 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
             <span class="stb"><small>GET IT ON</small><b>Google Play</b></span>
           </div>
         </div><button class="cta fpopen" hidden style="width:100%">Open Trucker Path for Fleets</button></div>
-              <div class="s4rows">
+              <div class="s4rows" style="grid-template-columns:1fr">
                 <button class="saverow" id="s4Save"><span class="hrt"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6.5 3.2h11a1 1 0 0 1 1 1v16.3l-6.5-4.2-6.5 4.2V4.2a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><span class="sv1"><b>Save this lot</b><em>Find it in Saved next time you’re through LA.</em></span></button>
-                <button class="saverow" data-go="6"><span class="hrt"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 6v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg></span><span class="sv1"><b>View My Order</b><em>Gate code <span class="gc">4417</span> · Fri, Nov 20 → Sat, Nov 21</em></span><span class="chev">›</span></button>
+                
               </div>
-              <button class="lkbtn" id="s4ShowRcpt" style="margin-top:12px">Show booking confirmation</button></div>
+              <button class="onlyph" class="lkbtn" id="s4ShowRcpt" style="margin-top:12px">Show booking confirmation</button></div>
             <span class="chip ok s4r">Booking confirmed</span>
             <h2 class="ph s4r" style="margin-top:9px">You're Booked at Aligned Pathways Parking</h2>
             <p class="phs s4r" id="s4when">Fri, Nov 20 3:30 PM → Sat, Nov 21 3:30 PM · Pacific time · Truck + Trailer · 1 space</p>
@@ -2204,15 +2207,36 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
         <button class="notnow" data-wclose>Not now</button>
       </div>
 
-      <!-- C2 · 没账号 → 整页跳 /signup -->
+      <!-- C2 · 没账号 → 弹窗内联注册（照一期二期的 Create Your Account，逻辑一样，只换引导文案） -->
       <div class="body wst" id="wC2" hidden>
-        <div class="jump"><span class="spin"></span>
-          <b>Taking you to sign up…</b>
-          <p>No account on <span id="wEm3">alex.driver@example.com</span> yet. We send you to the sign-up page and bring you straight back here.</p>
-          <code class="urlline" id="wUrl">/signup?email=…&amp;poiId=&lt;poiId&gt;&amp;source_label=reserve_parking&amp;where_city=Los+Angeles&amp;where_state=CA&amp;where_name=Aligned+Pathways+Parking&amp;open_section=save</code>
+        <h4 style="margin:0 0 2px;font-size:16.5px;letter-spacing:-.3px">Create Your Account</h4>
+        <p class="whoem" style="margin:6px 0 0">
+<b id="wEm4">alex.driver@example.com</b> <button class="lkbtn" data-wback="wB">Change</button>
+</p>
+        <p class="sb" style="margin:2px 0 10px;font-size:12px;color:var(--ink-3)">A few details, then back to where you left off.</p>
+        <div class="fld">
+<label id="wAudL2">I&#39;m Signing Up for</label>
+          <div class="aud2" role="radiogroup" aria-labelledby="wAudL2">
+<button type="button" data-aud="individual" aria-pressed="true">Myself</button>
+<button type="button" data-aud="fleet" aria-pressed="false">My Drivers</button>
+</div>
+</div>
+        <div class="fld">
+<label for="wPh2">Phone Number</label>
+<input id="wPh2" type="tel" placeholder="212-555-0100" value="213-555-0123">
+          <p class="errline" id="wPh2Err" hidden>Enter a 10-digit phone number.</p>
+</div>
+        <div class="fld">
+<label for="wPw2">Password</label>
+          <div style="position:relative">
+<input id="wPw2" type="password" placeholder="At least 8 characters" style="width:100%;padding-right:38px">
+            <button type="button" id="wEye" aria-label="Show password" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;color:var(--ink-4);padding:2px"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="4" y1="20" x2="20" y2="4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+          <p class="errline" id="wPw2Err" hidden>At least 8 characters.</p>
         </div>
-        <button class="cta" data-w="sso">Continue (demo: come back signed in)</button>
-        <button class="notnow" data-wback="wB">Back</button>
+        <button class="cta" id="wSignup">CONTINUE</button>
+        <button class="notnow" data-wback="wB">&larr; Use a different email</button>
+        <p class="wfoot" id="wPF2">The account is free.</p>
       </div>
 
       <!-- C3 · 这邮箱是 SSO 注册的 -->
@@ -2762,6 +2786,22 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
   document.getElementById('rpCar').addEventListener('click',function(){ document.getElementById('rPitch').hidden=true; plannerOpen(rpLot); });
   document.getElementById('rpPlans').addEventListener('click',function(){ document.getElementById('rPitch').hidden=true; toast('Opens plans checkout',true); });
   document.getElementById('rPitch').addEventListener('click',function(e){ if(e.target===this) this.hidden=true; });
+
+  // C2 内联注册（照一期二期）：眼睛 + 校验 + 提交=建号直接接着下单
+  document.getElementById('wEye').addEventListener('click',function(){
+    var ip=document.getElementById('wPw2');
+    ip.type = ip.type==='password' ? 'text' : 'password';
+  });
+  document.getElementById('wSignup').addEventListener('click',function(){
+    var ok=true;
+    var ph=document.getElementById('wPh2').value.replace(/\D/g,'');
+    document.getElementById('wPh2Err').hidden = ph.length===10;
+    if(ph.length!==10) ok=false;
+    var pw=document.getElementById('wPw2').value;
+    document.getElementById('wPw2Err').hidden = pw.length>=8;
+    if(pw.length<8) ok=false;
+    if(ok) wallDone(true);
+  });
   document.getElementById('shareBtn').addEventListener('click',function(){
     if(navigator.share){ navigator.share({title:document.title,url:location.href}).catch(function(){}); }
     else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(location.href).then(function(){toast('Link copied',true);},function(){toast('Link copied',true);}); }
@@ -3399,7 +3439,6 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
   function bAfter(mode){
     bAft=mode; var sc=document.querySelector('#b5 .bk-sc'); sc.dataset.mode=mode||'';
     sc.classList.toggle('aft', !!mode);
-    document.getElementById('bBkLine').hidden = !mode;
     document.getElementById('bTtl').textContent = "You're Booked";
     var w=document.getElementById('bInV'), o=document.getElementById('bOutV');
     if(w&&o) document.getElementById('bBkWhen').textContent = w.textContent.split(' \u00b7 ')[0] + ' \u2192 ' + o.textContent.split(' \u00b7 ')[0];
