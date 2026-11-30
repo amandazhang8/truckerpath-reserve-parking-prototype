@@ -1777,7 +1777,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
             <!-- 4 · 🆕 Payment methods -->
             <div class="blk" id="payment">
               <h3 class="bh">Payment Methods <span class="newtag">NEW</span></h3>
-              <p class="bhs">Used for parking and for your Trucker Path subscription.</p>
+              <p class="bhs">Used for parking, and for anything else you buy on Trucker Path — truck wash, repair, and your subscription.</p>
 
               <div id="pmFull">
               <div class="failbar">
@@ -1785,6 +1785,24 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
                   <p>This month&#39;s payment for your monthly spot at <b>Truck Parking at Pac Anchor</b> didn&#39;t go through. <a class="lk">See details in the order.</a></p></div>
                 <div style="display:flex;gap:8px;flex:none;flex-wrap:wrap;min-width:0"><button class="cta" style="width:auto;padding:9px 16px" id="pmRetry">Retry Payment</button></div>
               </div>
+
+              <div class="cards" id="pmCards"></div>
+              <p class="fine" style="margin:9px 0 0">Your default card is preselected at payment. Changing it doesn’t change the card an existing monthly subscription renews on.</p>
+              <button class="ghostbtn" style="margin-top:11px" data-pm="add">+ Add a card</button>
+              </div>
+
+              <div id="pmEmpty" hidden>
+                <div class="empty sm">
+                  <b>No card saved yet</b>
+                  <p>Save one and paying for parking is a single tap. The card you pay with for your first spot is saved here too.</p>
+                  <button class="ghostbtn" data-pm="add">+ Add a card</button>
+                </div>
+              </div>
+
+              
+
+            </div>
+
             <p class="supportline">Need a hand? <a class="lk" href="#">Email support</a> · <span class="copyable">support@truckerpath.com</span></p>
           </div>
         </div>
@@ -2396,7 +2414,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
       <p style="margin:9px 0 0"><b>账号上记住</b>：电话、邮箱、车型、车牌、USDOT、挂车类型和挂车牌；付款时勾了存卡就存卡。下次下单第 ② 步自动带出、付款页默认选这张卡。<b>姓名不在下单表单里</b>（park 不收），账号页 Basic Info 里他自己填。</p></div>
       <div class="call" style="border-color:var(--wn-bd);background:var(--wn-bg);color:var(--wn)"><b>照 park 核对后改的（11-24，逐条对过 Ming PRD v7 / 取消 v5 / parkfleet 线上代码 / TPAPP-8211 / TPAPP-7267）</b>
       <p style="margin:9px 0 0">① <b>Trailer Type 自由填、≤20 字</b>（🔴 11-24 按 park 源码更正：TPBUG-28158 起改成自由填，三选一是旧的，上一版改错了）。② <b>余位按选的日期</b>：<code>available for these dates</code>（park 有按日期查的接口），不是「今天」。③ <b>一单最多 1,000 个车位</b>（park 前端写死）。④ <b>「共用车位」那句只在共用同一个 inventory 时出</b>。⑤ <b>营业时间照 park 网页</b>：入住 30 分钟一档，<code>[6,21]</code> 两头都含、最晚 21:00，展示 <code>Mon–Sat · 06:00 – 21:59</code>；月租开始日不能落在不营业那天（🔴 11-24 按源码更正：上一版照 app 的 TPAPP-7267 改成整点、半开，是错的）。⑥ <b>批量上传不管几个车位都在</b>。⑦ <b>卡</b>：加 <code>Cardholder Name</code>（park 必填）；park 加的卡一律存进账号，没有「不存」这个选项，所以勾选框改成一句说明，墙上第二条跟着改成 <code>Your card is saved too.</code>。⑧ <b>卡被拒</b>：照 park 原话 <code>Your card was declined.</code> + <code>Choose another card.</code>；「车位给你留 9:41」删掉 —— park 没有占位，选车位不锁库存。⑨ <b>月租扣款失败</b>：只能重付、在重付里选卡（那张卡也用于之后的续费）；改默认卡不会换订阅用的卡，所以账号页红条去掉 <code>UPDATE CARD</code>。⑩ <b>订单详情</b>：park 不收姓名 → 删掉「Driver: Alex Miller」；按车型列全字段；多车位是司机表 + <code>Export CSV</code> + <code>Send Email to All Drivers</code> + 搜索（演示条切 1 / 3 个车位）。⑪ <b>给司机发 gate code 是下单人点了才发</b>（TPAPP-8211：现在没有自动发，「付完自动发」还在评审）→ 成功页和 FAQ 改成「一个码全车通用 + 一键发给所有司机」。</p>
-      <p style="margin:9px 0 0">⑫ <b>加卡前验手机 —— park 做了，照 park</b>（11-25：第一次付款的人卡表单一直摆着、没验完先置灰，PAY 没验完不能点；三处加卡同一套；验证文案压短成 <code>First, confirm your phone</code> / <code>Needed before you add your first card. We’ll text a code to this US or Canadian number.</code>）（🔴 11-24 按源码更正，上一版说「没看到实现」是错的）：TP 要求时，加卡前先验 —— 新设备先确认邮箱，再验手机（<code>Verify your phone number</code> / <code>Mobile Number</code> / <code>Send</code> → <code>Verification Code</code> / <code>Verify</code>，60 秒才能重发），验完才出卡表单；存过卡的人已经验过。用的是 TP 现成的验证码，复用 park 的加卡流程，<b>不单独开发</b>。补资料那屏这一个原因的底句因此只写 <code>The account is free.</code>（不说 No SMS code）。演示条可切「手机没验过 / 验过了」。<br>⑬ <b>订单状态照 park 代码</b>：<code>Booked / Checked in / Expired / Completed / Cancelled / Refunded / Payment failed</code>（没有 Paid、没有 Draft；Checked in / Expired 只有 QR 场才有，线上全是 gate code 场）；退了钱的是 <code>Refunded</code>，没退钱 / 月租退订是 <code>Cancelled</code>；App 下的单带 <code>Booked in app</code>。<br>（原来那条「订单状态用哪套词」的问题已结 —— 跟 park 网页代码一样。）</p></div>
+      <p style="margin:9px 0 0">⑫ <b>加卡前验手机 —— park 做了，照 park</b>（11-25：第一次付款的人卡表单一直摆着、没验完先置灰，PAY 没验完不能点；三处加卡同一套；验证文案压短成 <code>Confirm your phone</code> / <code>We’ll text you a code to verify it’s you.</code>（11-28 再从简））（🔴 11-24 按源码更正，上一版说「没看到实现」是错的）：TP 要求时，加卡前先验 —— 新设备先确认邮箱，再验手机（<code>Verify your phone number</code> / <code>Mobile Number</code> / <code>Send</code> → <code>Verification Code</code> / <code>Verify</code>，60 秒才能重发），验完才出卡表单；存过卡的人已经验过。用的是 TP 现成的验证码，复用 park 的加卡流程，<b>不单独开发</b>。补资料那屏这一个原因的底句因此只写 <code>The account is free.</code>（不说 No SMS code）。演示条可切「手机没验过 / 验过了」。<br>⑬ <b>订单状态照 park 代码</b>：<code>Booked / Checked in / Expired / Completed / Cancelled / Refunded / Payment failed</code>（没有 Paid、没有 Draft；Checked in / Expired 只有 QR 场才有，线上全是 gate code 场）；退了钱的是 <code>Refunded</code>，没退钱 / 月租退订是 <code>Cancelled</code>；App 下的单带 <code>Booked in app</code>。<br>（原来那条「订单状态用哪套词」的问题已结 —— 跟 park 网页代码一样。）</p></div>
       <div class="call" style="border-color:var(--go-bd);background:var(--go-bg);color:var(--go)"><b>🆕 账号车辆档案（Amanda 11-25：「记住他的信息和卡，以后修车啥的都能预填」）</b>
       <p style="margin:9px 0 0">park 网页只记 USDOT # 和默认卡，电话 / 邮箱 / 车牌 / 挂车付完就清 → <b>我们自己在 Trucker Path 账号上存一份</b>（不放 park）：USDOT # 一份 + 车辆列表（车型、车牌、车号、品牌、挂车类型 / 车牌 / 车号 / 公司、司机电话、司机邮箱）。<b>付款成功时存</b>：按车牌（Trailer Only 按挂车牌）新增或更新，最近用过的排前面。第 ② 步每辆车顶上 <code>Saved Vehicle</code> 下拉，Vehicle 1 默认最近那辆、Vehicle 2 第二辆……，可改成 <code>New vehicle</code>。账号页加 <code>Saved Vehicles</code> 一块（能删）。卡不用另存：park 用的就是 TP 钱包。以后修车、洗车上网页直接读这份。司机电话邮箱只用于预填，不进 HubSpot、营销名单（10.7）。登录墙摘要卡下补一句 <code>Next time, your truck details and card fill in for you.</code>（现在做得到了）。不收姓名（park 不收）。</p></div>
       <div class="call" style="border-color:var(--wn-bd);background:var(--wn-bg);color:var(--wn)"><b>HubSpot：My Drivers（3+）要进，Myself 不进（Amanda 11-24 · Mihir 的 Business Unit）</b>
