@@ -2209,36 +2209,17 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
         <button class="notnow" data-wclose>Not now</button>
       </div>
 
-      <!-- C2 · 没账号 → 弹窗内联注册（照一期二期的 Create Your Account，逻辑一样，只换引导文案） -->
+      <!-- C2 · 没账号 → 去 signup 页（照 Boyce 二期：带 email/return_to/continuation_id 的 transfer） -->
       <div class="body wst" id="wC2" hidden>
-        <h4 style="margin:0 0 2px;font-size:16.5px;letter-spacing:-.3px">Create Your Account</h4>
-        <p class="whoem" style="margin:6px 0 0">
-<b id="wEm4">alex.driver@example.com</b> <button class="lkbtn" data-wback="wB">Change</button>
-</p>
-        <p class="sb" style="margin:2px 0 10px;font-size:12px;color:var(--ink-3)">A few details, then back to where you left off.</p>
-        <div class="fld">
-<label id="wAudL2">I&#39;m Signing Up for</label>
-          <div class="aud2" role="radiogroup" aria-labelledby="wAudL2">
-<button type="button" data-aud="individual" aria-pressed="true">Myself</button>
-<button type="button" data-aud="fleet" aria-pressed="false">My Drivers</button>
-</div>
-</div>
-        <div class="fld">
-<label for="wPh2">Phone Number</label>
-<input id="wPh2" type="tel" placeholder="212-555-0100" value="213-555-0123">
-          <p class="errline" id="wPh2Err" hidden>Enter a 10-digit phone number.</p>
-</div>
-        <div class="fld">
-<label for="wPw2">Password</label>
-          <div style="position:relative">
-<input id="wPw2" type="password" placeholder="At least 8 characters" style="width:100%;padding-right:38px">
-            <button type="button" id="wEye" aria-label="Show password" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;color:var(--ink-4);padding:2px"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="4" y1="20" x2="20" y2="4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-</div>
-          <p class="errline" id="wPw2Err" hidden>At least 8 characters.</p>
+        <div class="jump">
+<span class="spin">
+</span>
+          <b>Taking you to sign up&hellip;</b>
+          <p>No account on <span id="wEm3">alex.driver@example.com</span> yet. We&#39;ll bring you straight back here &mdash; what you picked stays.</p>
+          <code class="urlline" id="wUrl">/signup?phase=2&amp;mode=signup&amp;reason=reserve_parking&amp;return_to=/reserve-truck-parking/&amp;continuation_id=</code>
         </div>
-        <button class="cta" id="wSignup">CONTINUE</button>
-        <button class="notnow" data-wback="wB">&larr; Use a different email</button>
-        <p class="wfoot" id="wPF2">The account is free.</p>
+        <button class="cta" data-w="sso">Continue (demo: come back signed in)</button>
+        <button class="notnow" data-wback="wB">Back</button>
       </div>
 
       <!-- C3 · 这邮箱是 SSO 注册的 -->
@@ -2790,20 +2771,6 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
   document.getElementById('rPitch').addEventListener('click',function(e){ if(e.target===this) this.hidden=true; });
 
   // C2 内联注册（照一期二期）：眼睛 + 校验 + 提交=建号直接接着下单
-  document.getElementById('wEye').addEventListener('click',function(){
-    var ip=document.getElementById('wPw2');
-    ip.type = ip.type==='password' ? 'text' : 'password';
-  });
-  document.getElementById('wSignup').addEventListener('click',function(){
-    var ok=true;
-    var ph=document.getElementById('wPh2').value.replace(/\D/g,'');
-    document.getElementById('wPh2Err').hidden = ph.length===10;
-    if(ph.length!==10) ok=false;
-    var pw=document.getElementById('wPw2').value;
-    document.getElementById('wPw2Err').hidden = pw.length>=8;
-    if(pw.length<8) ok=false;
-    if(ok) wallDone(true);
-  });
   document.getElementById('shareBtn').addEventListener('click',function(){
     if(navigator.share){ navigator.share({title:document.title,url:location.href}).catch(function(){}); }
     else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(location.href).then(function(){toast('Link copied',true);},function(){toast('Link copied',true);}); }
@@ -2826,7 +2793,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
   // 改钱的事要重新验一次身份（step-up），拿到 session 的人不能直接动卡。
   var pmVerifiedAt=0, pmPending=null;
   function pmFresh(){ return Date.now()-pmVerifiedAt < 15*60*1000; }
-  function pmOpen(id){ document.getElementById(id).hidden=false; }
+  function pmOpen(id){ document.getElementById(id).hidden=false; pinStage(); }
   function pmClose(id){ document.getElementById(id).hidden=true; }
   // 卡列表（演示数据）。默认卡删不了 —— 照 NavPro（Amanda 11-25）；park 网页是能删、删了换下一张当默认
   var PMC=[{id:'v',brand:'<span class="brand visa">VISA</span>',n:'Visa •••• 5556',sub:'Expires 09/27 · Alex Miller',def:true},
@@ -2959,7 +2926,9 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
     document.getElementById('wResetOk').hidden=true;
     document.getElementById('wall').hidden=false;
     pendingWall={reason:reason, lot:lotName, run:after, cfg:cfg};
+    pinStage();
   }
+  function pinStage(){ var st=document.getElementById('stage'); if(st) st.scrollIntoView({block:'center',behavior:'smooth'}); }
   function revealReviews(){
     var g=document.getElementById('rvGate');
     if(g) g.classList.remove('gated');
@@ -3863,7 +3832,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
     var gone=cancelled&&!d.run; g('odX').hidden=!gone; g('odGate').hidden=gone;   // 月租已开始：gate code 用到本期最后一天
     if(cancelled&&!d.run){ g('odOrig').textContent=d.orig; g('odFee').textContent=d.fee; g('odAmt').textContent=d.amt; g('odTo').hidden=!d.ok; }
   }
-  document.getElementById('odCx').addEventListener('click',function(){ cxPaint(); cxShow('cxAsk'); document.getElementById('cxOvl').hidden=false; });
+  document.getElementById('odCx').addEventListener('click',function(){ cxPaint(); cxShow('cxAsk'); document.getElementById('cxOvl').hidden=false; pinStage(); });
   document.getElementById('cxGo').addEventListener('click',function(){
     var b=this; b.disabled=true; b.textContent='Processing…';
     setTimeout(function(){
@@ -3960,7 +3929,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
       // 成功页上不拦（试用卡就在上面，同屏不重复推销）；成功页之外拦一次
       var onSuccess = (cur===4) || (rE.closest('#pane-book') && bStepN===5);
       if(authed && SAVED && trialFresh && !rpShown && !onSuccess){
-        rpLot=lot; rpShown=true; rpPaint(lot); document.getElementById('rPitch').hidden=false; return;
+        rpLot=lot; rpShown=true; rpPaint(lot); document.getElementById('rPitch').hidden=false; pinStage(); return;
       }
       var ru='https://truckerpath.com/truck-route-planner/result?d='+encodeURIComponent(lot.addr||lot.n);
       if(lot.lat) ru+='&dlat='+lot.lat+'&dlng='+lot.lng;
