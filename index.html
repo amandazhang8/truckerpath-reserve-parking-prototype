@@ -1206,14 +1206,14 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
                   <div id="bCardSaved" hidden>
                     <label class="cardpick"><input type="radio" name="dcard" checked><span class="vs"></span><b>Visa •••• 5556</b><span class="chip bl" style="margin-left:auto">Default</span></label>
                     <div style="margin-top:8px"><button class="mini">+ Add new card</button></div></div>
-                  <div class="vfy" id="bVfy" data-vfor="bCardNew"><b>First, confirm your phone</b><p>Needed before you add your first card. We’ll text a code to this US or Canadian number.</p><div class="vrow"><div class="fld"><label>Mobile Number</label><input value="(213) 555-0123" placeholder="(201) 555-0123"></div><button type="button" class="mini" data-vsend>Send</button></div><div class="fld vcode" hidden><label>Verification Code</label><input placeholder="Verification Code"><p class="fine" style="margin:5px 0 0">Code sent to (213) 555-0123.</p></div><button type="button" class="cta" data-vok hidden>Verify</button></div>
+                  <div class="vfy" id="bVfy" data-vfor="bCardNew"><b>Confirm your phone</b><p>We’ll text you a code to verify it’s you.</p><div class="vrow"><div class="fld"><label>Mobile Number</label><input value="(213) 555-0123" placeholder="(201) 555-0123"></div><button type="button" class="mini" data-vsend>Send</button></div><div class="fld vcode" hidden><label>Verification Code</label><input placeholder="Verification Code"><p class="fine" style="margin:5px 0 0">Code sent to (213) 555-0123.</p></div><button type="button" class="cta" data-vok hidden>Verify</button></div>
                   <div id="bCardNew" class="g2">
                     <div class="fld" style="grid-column:1/-1"><label>Cardholder Name <span class="req">*</span></label><input placeholder="Name on card"></div>
                     <div class="fld" style="grid-column:1/-1"><label>Credit Card Number <span class="req">*</span></label><input placeholder="1234 1234 1234 1234"></div>
                     <div class="fld"><label>Expiration <span class="req">*</span></label><input placeholder="MM / YY"></div>
                     <div class="fld"><label>CVC <span class="req">*</span></label><input placeholder="CVC"></div>
                     <div class="fld" style="grid-column:1/-1"><label>Postal Code <span class="req">*</span></label><input placeholder="90021"></div>
-                    <p class="fine" style="margin:2px 0 0;grid-column:1/-1">This card is saved to your account for parking, wash and repair next time.</p></div></div>
+                    <p class="fine" style="margin:2px 0 0;grid-column:1/-1">This card is saved to your account for next time.</p></div></div>
                 <div class="ruled">
                   <div class="srow"><span id="bPl1">Parking · 1 day × 1 space</span><span class="n" id="bSub">$20.00</span></div>
                   <div class="srow"><span>Tax</span><span class="n" id="bTax">$1.65</span></div>
@@ -1482,7 +1482,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
                 <input type="radio" name="card"><span style="font-weight:600">Mastercard •••• 4410</span><span style="color:var(--ink-4);font-size:11.5px">exp 01/27</span></label>
               <div style="margin-top:9px"><button class="mini">+ Add new card</button></div></div>
             <div class="sect" id="s3new"><h3>Card Details</h3>
-              <div class="vfy" id="s3Vfy" data-vfor="s3cg"><b>First, confirm your phone</b><p>Needed before you add your first card. We’ll text a code to this US or Canadian number.</p><div class="vrow"><div class="fld"><label>Mobile Number</label><input value="(213) 555-0123" placeholder="(201) 555-0123"></div><button type="button" class="mini" data-vsend>Send</button></div><div class="fld vcode" hidden><label>Verification Code</label><input placeholder="Verification Code"><p class="fine" style="margin:5px 0 0">Code sent to (213) 555-0123.</p></div><button type="button" class="cta" data-vok hidden>Verify</button></div>
+              <div class="vfy" id="s3Vfy" data-vfor="s3cg"><b>Confirm your phone</b><p>We’ll text you a code to verify it’s you.</p><div class="vrow"><div class="fld"><label>Mobile Number</label><input value="(213) 555-0123" placeholder="(201) 555-0123"></div><button type="button" class="mini" data-vsend>Send</button></div><div class="fld vcode" hidden><label>Verification Code</label><input placeholder="Verification Code"><p class="fine" style="margin:5px 0 0">Code sent to (213) 555-0123.</p></div><button type="button" class="cta" data-vok hidden>Verify</button></div>
               <div class="g2" id="s3cg">
                 <div class="fld" style="grid-column:1/-1"><label>Cardholder Name <span class="req">*</span></label><input placeholder="Name on card"></div>
                 <div class="fld" style="grid-column:1/-1"><label>Credit Card Number <span class="req">*</span></label><input placeholder="1234 1234 1234 1234"></div>
@@ -1490,7 +1490,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
                 <div class="fld"><label>CVC <span class="req">*</span></label><input placeholder="CVC"></div>
                 <div class="fld"><label>Postal Code <span class="req">*</span></label><input placeholder="90021"></div>
               </div>
-              <p class="fine" style="margin:10px 0 0">This card is saved to your account for parking, wash and repair next time.</p>
+              <p class="fine" style="margin:10px 0 0">This card is saved to your account for next time.</p>
               </div>
           </div>
           <aside class="rail">
@@ -1617,7 +1617,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
             <h2 class="ph">Orders</h2>
             <p class="phs">Parking bookings you've made on Trucker Path.</p>
             <div id="ordFull">
-            <div style="display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap"><span class="chip bl">Parking 3</span><span class="chip mute">Repair —</span><span class="chip mute">Wash —</span></div>
+            <div style="display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap"><span class="chip bl">Parking 3</span></div>
             <div class="tw"><table style="min-width:560px"><thead><tr><th>Order</th><th>Location</th><th>Dates</th><th>Spaces</th><th>Total</th><th>Status</th></tr></thead><tbody>
               <tr style="cursor:pointer" data-go="6"><td class="n">…239041</td><td>Aligned Pathways Parking</td><td class="n">Nov 20 – Nov 21</td><td class="n">1</td><td class="n">$21.65</td><td><span class="chip bl">Booked</span></td></tr>
               <tr><td class="n">…118774</td><td>Truck Parking at Pac Anchor</td><td class="n">Monthly · since Sep 18</td><td class="n">2</td><td class="n">$390.00/mo</td><td><span class="chip bad">Payment failed</span><span class="ordfail"><button class="lkbtn" data-go="6">Retry payment</button></span></td></tr>
@@ -1777,50 +1777,14 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
             <!-- 4 · 🆕 Payment methods -->
             <div class="blk" id="payment">
               <h3 class="bh">Payment Methods <span class="newtag">NEW</span></h3>
-              <p class="bhs">Used for parking, and for anything else you buy on Trucker Path — truck wash, repair, and your subscription.</p>
+              <p class="bhs">Used for parking and for your Trucker Path subscription.</p>
 
               <div id="pmFull">
               <div class="failbar">
-                <div><b>We couldn’t charge your card on Nov 18.</b>
-                  <p>This month’s payment for your monthly spot at <b>Truck Parking at Pac Anchor</b> didn’t go through. Retry it and pick the card to use — that card is used for the renewals after it too.</p>
-                  <p class="dec">Your bank said: <code>Your card has insufficient funds.</code></p>
-                  <p class="dec">Check-in still works until Nov 30; after that it&#39;s paused until the payment goes through.</p>
-                  <p class="dec">We&#39;ll try again automatically on Dec 2 &mdash; if it&#39;s still unpaid by Dec 18, the subscription is cancelled and its 2 spots are released.</p></div>
+                <div><b>We couldn&#39;t charge your card on Nov 18.</b>
+                  <p>This month&#39;s payment for your monthly spot at <b>Truck Parking at Pac Anchor</b> didn&#39;t go through. <a class="lk">See details in the order.</a></p></div>
                 <div style="display:flex;gap:8px;flex:none;flex-wrap:wrap;min-width:0"><button class="cta" style="width:auto;padding:9px 16px" id="pmRetry">Retry Payment</button></div>
               </div>
-
-              <div class="cards" id="pmCards"></div>
-              <p class="fine" style="margin:9px 0 0">Your default card is preselected at payment. Changing it doesn’t change the card an existing monthly subscription renews on.</p>
-              <button class="ghostbtn" style="margin-top:11px" data-pm="add">+ Add a card</button>
-              </div>
-
-              <div id="pmEmpty" hidden>
-                <div class="empty sm">
-                  <b>No card saved yet</b>
-                  <p>Save one and paying for parking, a wash or a repair is a single tap. The card you pay with for your first spot is saved here too.</p>
-                  <button class="ghostbtn" data-pm="add">+ Add a card</button>
-                </div>
-              </div>
-
-              <div class="secnote">
-                <b>How your card is handled</b>
-                <p>Card details are entered directly with our payment processor, Stripe. <b>Trucker Path never sees or stores your card number</b> — we keep only the brand, the last four digits and the expiry date, so you can tell your cards apart.</p>
-              </div>
-
-            </div>
-
-            <!-- 5 · 🆕 Saved vehicles -->
-            <div class="blk" id="vehicles">
-              <h3 class="bh">Saved Vehicles <span class="newtag">NEW</span></h3>
-              <p class="bhs">Saved when you book, so your next booking fills in for you.</p>
-              <div class="srow"><span>USDOT #</span><span class="n">3104527</span></div>
-              <div class="svl">
-                <div class="svr"><div><b>6LIK274</b><span>Dry Van · 4PT8821 · (555) 555-0123 · alex.driver@example.com</span></div><button class="lkbtn" data-svrm>Remove</button></div>
-                <div class="svr"><div><b>7KJD881</b><span>Reefer · 5RT2210 · (555) 555-0188 · mike.r@example.com</span></div><button class="lkbtn" data-svrm>Remove</button></div>
-                <div class="svr"><div><b>8PQA902</b><span>Dry Van · 6WE7734 · (555) 555-0142 · jo.lane@example.com</span></div><button class="lkbtn" data-svrm>Remove</button></div>
-              </div>
-            </div>
-
             <p class="supportline">Need a hand? <a class="lk" href="#">Email support</a> · <span class="copyable">support@truckerpath.com</span></p>
           </div>
         </div>
@@ -2134,7 +2098,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
       <div class="top"><h4 id="pmAddH">Add a Card</h4>
         <p class="sb">Handled by Stripe. Trucker Path never sees your card number.</p></div>
       <div class="body">
-        <div class="vfy" id="pmVfy" data-vfor="pmCardBody"><b>First, confirm your phone</b><p>Needed before you add your first card. We’ll text a code to this US or Canadian number.</p><div class="vrow"><div class="fld"><label>Mobile Number</label><input value="(213) 555-0123" placeholder="(201) 555-0123"></div><button type="button" class="mini" data-vsend>Send</button></div><div class="fld vcode" hidden><label>Verification Code</label><input placeholder="Verification Code"><p class="fine" style="margin:5px 0 0">Code sent to (213) 555-0123.</p></div><button type="button" class="cta" data-vok hidden>Verify</button></div>
+        <div class="vfy" id="pmVfy" data-vfor="pmCardBody"><b>Confirm your phone</b><p>We’ll text you a code to verify it’s you.</p><div class="vrow"><div class="fld"><label>Mobile Number</label><input value="(213) 555-0123" placeholder="(201) 555-0123"></div><button type="button" class="mini" data-vsend>Send</button></div><div class="fld vcode" hidden><label>Verification Code</label><input placeholder="Verification Code"><p class="fine" style="margin:5px 0 0">Code sent to (213) 555-0123.</p></div><button type="button" class="cta" data-vok hidden>Verify</button></div>
         <div id="pmCardBody">
         <div class="fld" style="margin-bottom:8px"><label>Cardholder Name <span class="req">*</span></label><input placeholder="Name on card"></div>
         <div class="striped"><span class="slab">Stripe Elements · hosted iframe</span>
@@ -3683,7 +3647,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
   });
   document.addEventListener('click',function(e){ var r=e.target.closest('[data-svrm]'); if(!r) return; var row=r.closest('.svr'); row.parentNode.removeChild(row); toast('Vehicle removed',true); });
   // 照片张数、Amenities 用演示数据；线上 189 个场：146 个一张照片没有，134 个 amenity 没登记（11-25 拉的 park 公开接口）
-  var GALN=6, AMOK=true;
+  var GALN=0, AMOK=false;
   var AMEN=[['overnightParking','Overnight Parking'],['pavedLot','Paved Lot'],['lightedParking','Lighted Parking'],['securityOnsite','Security Onsite'],['cctv','CCTV'],['showers','Showers'],['restroom','Restroom'],['wifi','Wi-Fi'],['laundry','Laundry'],['atm','ATM'],['convenienceStore','Convenience Store'],['scales','Scales'],['tireCare','Tire Care'],['wheelAlignment','Alignment'],['prePass','PrePass'],['transfloExpress','Transflo Express'],['faxScan','Fax Scan'],['petFriendly','Pet Friendly'],['gym','Onsite Gym'],['pool','Pool'],['rvDumpStation','RV Dump Station']];
   var AMON={overnightParking:1,pavedLot:1,lightedParking:1,securityOnsite:1,cctv:1,restroom:1,petFriendly:1};
   var TRUCK='<svg viewBox="0 0 120 52" aria-hidden="true"><rect x="3" y="7" width="74" height="31" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M77 17h21l13 13v8H77z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M84 21h11l7 7H84z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="19" cy="43" r="5.5" fill="var(--surf)" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="43" r="5.5" fill="var(--surf)" stroke="currentColor" stroke-width="2"/><circle cx="98" cy="43" r="5.5" fill="var(--surf)" stroke="currentColor" stroke-width="2"/></svg>';
