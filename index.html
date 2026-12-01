@@ -1101,7 +1101,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
           <div class="srch">
             <div class="f2"><label>Where</label><input id="srWh"  placeholder="City, exit, highway or truck stop"></div>
             <div class="f2"><label>Booking Type</label><select id="srBt"><option>All</option><option>Daily</option><option>Monthly</option></select></div>
-            <div class="f2"><label id="srInL">Check-In</label><select id="srIn"><option value="0">Today · Fri, Nov 20</option><option value="1">Tomorrow · Sat, Nov 21</option><option value="d">Pick a date</option></select></div>
+            <div class="f2"><label id="srInL">Check-In</label><input id="srIn" type="date" value="2026-11-24" min="2026-11-24"></div>
             <div class="f2"><label>Vehicle Type</label><select id="srVt"><option value="">All</option><option value="TRUCK_TRAILER">Truck + Trailer</option><option value="TRAILER_ONLY">Trailer Only</option><option value="TRUCK_ONLY">Truck Only</option></select></div>
             <button class="go" id="srGo" disabled>Find a Spot</button>
           </div>
@@ -3598,7 +3598,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
   function lunaFill(){
     document.getElementById('srWh').value='Ontario, CA';
     document.getElementById('srBt').value='Daily'; document.getElementById('srInL').textContent='Check-In';
-    document.getElementById('srIn').value='1';
+    document.getElementById('srIn').value='2026-11-25';
     document.getElementById('srVt').value='TRUCK_TRAILER';
     ['srWh','srBt','srIn','srVt'].forEach(lunaFlash);
     LUNA={days:3};
@@ -3650,7 +3650,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
     var bt=document.getElementById('srBt').value, vt=document.getElementById('srVt').value, ci=document.getElementById('srIn').value;
     if(bt==='Daily') bType='daily'; else if(bt==='Monthly') bType='monthly';
     if(vt){ var ok=false; bLot.vt.forEach(function(v){if(v.k===vt) ok=true;}); if(ok) bVt=vt; }
-    if(ci==='0'||ci==='1'){ DT.i=+ci; DT.o=DT.i+((LUNA&&LUNA.days)||1); }
+    var dd=ci?Math.round((new Date(ci+'T12:00:00')-new Date('2026-11-24T12:00:00'))/864e5):0; if(dd>=0){ DT.i=dd; DT.o=DT.i+((LUNA&&LUNA.days)||1); }
     bPaint(); dtAll();
   });
   var srBt=document.getElementById('srBt'); if(srBt) srBt.addEventListener('change',function(){
