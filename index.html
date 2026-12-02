@@ -1181,9 +1181,10 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
                 </div><div class="bk-ft"><div class="spfoot"><span class="fl">Spaces</span>
                   <div class="step"><button type="button" id="bMi">−</button><span id="bSpn">1</span><button type="button" id="bPl">+</button></div></div>
                 <div class="avail" id="bAv"><i></i><span><b id="bAvn">169</b> available for these dates · <span id="bSel">1</span> selected</span></div>
-                <div class="payline"><span id="bCalc">1 day × 1 space</span><b id="bTot">$20.00</b></div>
+                <ul class="notes"><li>Truck + Trailer, Trailer Only and Truck Only share the same spaces here, so their availability changes together.</li><li>Selecting spaces doesn’t hold them. We recheck availability when you pay.</li></ul>
+              <div class="payline"><span id="bCalc">1 day × 1 space</span><b id="bTot">$20.00</b></div>
                 <p class="fine" id="bThen" style="margin:0" hidden></p>
-                <p class="fine" id="bFt1" style="margin:0">Tax added at payment · Not held until you pay · Free cancellation up to 2 hours before check-in</p>
+                <p class="fine" id="bFt1" style="margin:0">Tax added at payment · Free cancellation up to 2 hours before check-in</p>
                 <button class="cta" id="bN1">Continue</button></div>
               </div>
 
@@ -1233,7 +1234,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
                   <p style="margin:7px 0 0"><b>Nothing was charged.</b> Choose another card.</p></div>
                 <div class="errbox" id="bFailGone" hidden><b>That last spot just went.</b>
                   <p>Someone booked it while you were filling this in. <b>You were not charged.</b></p>
-                  <p style="margin:7px 0 0">There are <b>3 spaces</b> left at <b>Alameda Street Truck Yard</b>, 0.3 mi away, at <b>$18/day</b>.</p></div>
+                  <p style="margin:7px 0 0">Nearby lots with spaces today:</p><p style="margin:5px 0 0">1. <b>Alameda Street Truck Yard</b> · 0.3 mi · <b>$18/day</b> · 3 spaces left</p><p style="margin:3px 0 0">2. <b>TSG Flamingo</b> · 0.8 mi · <b>$20/day</b> · 12 spaces left</p><p style="margin:3px 0 0">3. <b>26 Industrial Park</b> · 1.4 mi · <b>$15/day</b> · 7 spaces left</p></div>
                 </div><div class="bk-ft"><button class="cta" id="bPay">Pay $21.65</button>
                 <p class="tz" style="margin:0" id="bPayFoot">We re-check availability when you pay.</p>
                 </div>
@@ -1281,7 +1282,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
                   <div class="srow"><span>Gate Hours</span><span>Open 24 hours · Pacific time</span></div>
                   <div class="srow"><span>Lot Phone</span><span>(213) 555-0148</span></div>
                   <div class="gbtn"><button class="cta" data-route>Route to This Lot</button><button class="cta gh">Call the Lot</button></div></div>
-                <p class="drvnote r5" id="bDrv" hidden>Same gate code for every driver on this booking. <button class="lkbtn" data-sendall>Send it to all drivers by email</button></p>
+                <p class="drvnote r5" id="bDrv" hidden>Same gate code for every driver on this booking. Each driver gets it by email automatically.</p>
 
                 <button class="saverow" id="bSave"><span class="hrt"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6.5 3.2h11a1 1 0 0 1 1 1v16.3l-6.5-4.2-6.5 4.2V4.2a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><span class="sv1"><b>Save this lot</b><em>Find it in Saved next time you're through LA.</em></span></button>
 
@@ -1315,7 +1316,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
                 <g class="lapin" data-pick="0" style="cursor:pointer"><path d="M236.0 277.0 C234.0 267.0 225.0 263.0 225.0 259.0 a11 11 0 1 1 22 0 C247.0 263.0 238.0 267.0 236.0 277.0 z" fill="#7c2fd4" stroke="#fff" stroke-width="2"/><text x="236.0" y="259.0" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Poppins, Arial, sans-serif">P</text></g>
                 <g class="lapin" data-pick="3" style="cursor:pointer"><path d="M150.0 403.0 C148.0 393.0 139.0 389.0 139.0 385.0 a11 11 0 1 1 22 0 C161.0 389.0 152.0 393.0 150.0 403.0 z" fill="#7c2fd4" stroke="#fff" stroke-width="2"/><text x="150.0" y="385.0" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Poppins, Arial, sans-serif">P</text></g></g>
             </svg>
-            <div class="mleg"><span><i class="lp pu2">P</i>Reservable</span><span id="legPark" hidden><i class="lp bl">P</i>Parking</span><span><i class="lp gr"></i>None left today</span></div>
+            <div class="mleg"><span><i class="lp pu2">P</i>Reservable</span><span id="legPark" hidden><i class="lp bl">P</i>Parking</span><span id="legFull" hidden><i class="lp gr"></i>None left today</span></div>
           </div>
         </div>
 
@@ -1590,7 +1591,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
             <div class="sect s4r"><h3>Good to Know</h3>
               <div class="srow"><span>Gate Code &amp; Receipt</span><span>sent to alex.driver@example.com</span></div>
               <div class="srow"><span>Cancel</span><span style="color:var(--ink-2)">full refund up to 2 hours before check-in · <a class="lk" data-cxgo>Cancel booking</a></span></div>
-              <p class="drvnote" id="s4drv" hidden style="margin-top:8px">Same gate code for every driver on this booking. <button class="lkbtn" data-sendall>Send it to all drivers by email</button></p></div>
+              <p class="drvnote" id="s4drv" hidden style="margin-top:8px">Same gate code for every driver on this booking. Each driver gets it by email automatically.</p></div>
           </div>
           <aside class="rail">
             <div class="rtop"><span class="p2">Paid</span><div class="ln" style="font-family:ui-monospace,monospace;font-size:12.5px">tp202611180253239041</div><div class="ls">Nov 18, 2026</div></div>
@@ -1787,7 +1788,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
             <!-- 4 · 🆕 Payment methods -->
             <div class="blk" id="payment">
               <h3 class="bh">Payment Methods <span class="newtag">NEW</span></h3>
-              <p class="bhs">Used for parking and your Trucker Path subscription.</p>
+              <p class="bhs">Used for parking and for your Trucker Path subscription.</p>
 
               <div id="pmFull">
               <div class="failbar">
@@ -1804,7 +1805,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
               <div id="pmEmpty" hidden>
                 <div class="empty sm">
                   <b>No card saved yet</b>
-                  <p>Save one and paying for parking is a single tap. The card you pay with for your first spot is saved here too.</p>
+                  <p>Save one and paying for parking is a single tap. You can also save it while you pay for your first spot.</p>
                   <button class="ghostbtn" data-pm="add">+ Add a card</button>
                 </div>
               </div>
