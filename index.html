@@ -3270,7 +3270,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
     var unitTxt = mo?(PR.full?'1 month':PR.lab):(days+' day'+(days>1?'s':''));
     var thenTxt = mo ? 'Then '+m2(unit*bSp)+'/month'+PR.then : '';
     ['bThen','bThen2','bThen4'].forEach(function(id){var e=document.getElementById(id); if(e){e.hidden=!mo; e.textContent=thenTxt;}});
-    document.getElementById('bFt1').textContent = 'Tax added at payment \u00b7 Not held until you pay \u00b7 ' + (mo?'Full refund up to 1 day before it starts':'Free cancellation up to 2 hours before check-in');
+    document.getElementById('bFt1').textContent = 'Tax added at payment \u00b7 ' + (mo?'Full refund up to 1 day before it starts':'Free cancellation up to 2 hours before check-in');
     document.getElementById('bSel').textContent = bSp;
     document.getElementById('bCalc').textContent = unitTxt+' × '+bSp+' space'+(bSp>1?'s':'');
     document.getElementById('bTot').textContent=m2(sub);
