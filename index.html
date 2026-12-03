@@ -662,11 +662,15 @@ td input::placeholder{color:var(--ink-5)}
 .mdl .top.row h4{font-size:14.5px}
 .mdl .top.row .sb{margin:1px 0 0;font-size:11.5px}
 .mdl .body{padding:13px 16px 14px}
-#b5 .pimg{display:none}
 #b5 .bk-sc{padding-top:4px}
 #b5 .okart{padding:8px 12px 6px}
 #b5 .pitchcard{padding:10px 12px 8px}
-#b5 .pitchcard>p{margin:3px 0 8px}
+#b5 .pitchtop{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}
+#b5 .pitchtop .pimg{display:block;width:142px;height:116px;flex:none;margin:0!important;aspect-ratio:auto!important;border:0!important;border-radius:10px;background-color:transparent!important;background-repeat:no-repeat!important;background-size:contain!important;background-position:center!important}
+#b5 .pills{margin:2px 0 6px}
+#b5 .cardline{margin-bottom:6px}
+#b5 .pitchtop b{display:block;font-size:14.5px;line-height:1.25;letter-spacing:-.2px}
+#b5 .pitchtop p{margin:4px 0 0;font-size:12px;line-height:1.35;color:var(--ink-2)}
 #b5 .pitchcard>p,#b5 .terms,#b5 .okart .fine{text-wrap:pretty}
 #b5 .gthere .srow span:first-child{flex:none}
 #b5 .gthere .srow span:last-child{text-align:right;max-width:70%;text-wrap:pretty}
@@ -1276,9 +1280,13 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
                   <p>Codes normally land within a minute. If it is not here or in your email in five minutes, <b>call the lot at (213) 555-0148</b> and give them order <b>…239041</b> — they can let you in without it.</p>
                   <p style="margin:7px 0 0">We will email it to you the moment it lands. <b>Do not pay again.</b></p></div>
                 <div class="pitchcard" id="bPitch"><div id="bPbody">
-                  <div class="pimg" id="bPimg"></div>
-                  <b id="bPh">Get Turn-by-Turn Truck Navigation to This Lot</b>
-                  <p id="bPp">I-110 · I-10 · 1.7 mi from you now. Truck-safe routes around low bridges and weight limits, all the way to the gate.</p>
+                  <div class="pitchtop">
+                    <div class="pimg" id="bPimg"></div>
+                    <div>
+                      <b id="bPh">Get Turn-by-Turn Truck Navigation to This Lot</b>
+                      <p id="bPp">I-110 · I-10 · 1.7 mi from you now. Truck-safe routes around low bridges and weight limits, all the way to the gate.</p>
+                    </div>
+                  </div>
                   <p class="pills" id="bPill">$0 Today · 7-Day Free Trial · Cancel Any Time</p>
                   <div class="usedup" id="bUsed" hidden>You've already used your free trial.</div>
                   <div class="cardline" id="bPcard"><span class="vs"></span><span>On the card you just used</span><b>Visa •••• 5556</b></div>
