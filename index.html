@@ -484,8 +484,18 @@ td input::placeholder{color:var(--ink-5)}
 .bk-s{display:flex;gap:9px;align-items:flex-start;padding:10px 15px;background:var(--surf-alt);border-bottom:1px solid var(--bd)}
 .bk-s b{font-size:13px;font-weight:600;display:block;line-height:1.3}
 .m4{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+#pane-book.on1>.bk-s{display:none}
+.place{padding:1px 1px 8px;border-bottom:1px solid var(--bd)}
+.place b{display:block;font-size:17px;font-weight:700;letter-spacing:-.35px;line-height:1.25;color:var(--ink-deep)}
+.place-addr{margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.place-meta{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:16px;font-size:12px;color:var(--ink-3)}
+.place-meta .near{margin-left:auto;font-size:11.5px;color:var(--ink-4)}
+#bPlaceStar[hidden]+.near{margin-left:0}
+#bRv.rvlist{gap:8px}
+#bRv .rv{padding:9px 12px}
+#bRv .rvh{margin-bottom:3px}
 .bk-b{display:flex;flex-direction:column;min-height:0;flex:1}
-.bk-sc{padding:14px 15px;display:flex;flex-direction:column;gap:11px;overflow-y:auto;flex:1;min-height:0}
+.bk-sc{padding:8px 15px 12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex:1;min-height:0}
 .wst{}
 .demo{margin:12px 0 0;border:1px dashed var(--bd);border-radius:9px;padding:9px 11px;font-size:10.5px;color:var(--ink-4)}
 .onlyc{margin:0;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;background:var(--surf);font-size:12.5px;font-weight:600}
@@ -652,6 +662,14 @@ td input::placeholder{color:var(--ink-5)}
 .mdl .top.row h4{font-size:14.5px}
 .mdl .top.row .sb{margin:1px 0 0;font-size:11.5px}
 .mdl .body{padding:13px 16px 14px}
+#b5 .pimg{display:none}
+#b5 .bk-sc{padding-top:4px}
+#b5 .okart{padding:8px 12px 6px}
+#b5 .pitchcard{padding:10px 12px 8px}
+#b5 .pitchcard>p{margin:3px 0 8px}
+#b5 .pitchcard>p,#b5 .terms,#b5 .okart .fine{text-wrap:pretty}
+#b5 .gthere .srow span:first-child{flex:none}
+#b5 .gthere .srow span:last-child{text-align:right;max-width:70%;text-wrap:pretty}
 #b5 .aok{display:flex;align-items:center;gap:10px;text-align:left;padding:0 2px 2px}
 #b5 .aok .d1tick{width:28px;height:28px;font-size:14px;margin:0;flex:none}
 #b5 .aok b{font-size:14px;margin:0;display:block}
@@ -828,6 +846,12 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
 .bk-ft{border-top:1px solid var(--bd);background:var(--card);padding:11px 15px 13px;display:flex;flex-direction:column;gap:8px;flex:none;box-shadow:0 -4px 14px rgba(1,25,50,.05)}
 .spfoot{display:flex;align-items:center;justify-content:space-between;gap:10px}.spfoot .fl{margin:0}.bk-ft .avail{margin:0}
 .bk-ft .cta{margin:0}
+#b1 .bk-ft{flex-direction:row;align-items:center;gap:10px;padding:8px 12px}
+#b1 .payline{flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:0}
+#b1 .payline span{font-size:12px;line-height:1.2}
+#b1 .payline b{font-size:18px;line-height:1.1}
+#b1 .bk-ft .cta{width:auto;flex:none;padding:9px 16px;white-space:nowrap}
+#b1 .avail{margin-top:14px}
 .payline{display:flex;justify-content:space-between;align-items:baseline}
 .payline b{font-size:23px;font-weight:700;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
 .ruled{border-top:1px solid var(--bd);padding-top:11px}
@@ -1168,7 +1192,13 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
 
               <!-- 1 · setup -->
               <div class="bk-b" id="b1"><div class="bk-sc">
+                <div class="place">
+                  <b id="bPlaceN">Aligned Pathways Parking</b>
+                  <div class="place-addr" id="bPlaceAddr">1942 S Santa Fe Ave, Los Angeles, CA 90021</div>
+                  <div class="place-meta" id="bPlaceMeta"><span id="bPlaceStar"><span class="sc-r">4.6</span> · 38 reviews</span><span class="near" id="bPlaceNear">1.7 mi</span></div>
+                </div>
                 <div id="bHrs"></div>
+                <div id="bRv" class="rvlist" hidden></div>
                 <div class="pihd"><span>Pricing &amp; Availability</span><em id="bUpd">Updated 1m ago</em><button type="button" class="rfr" id="bRf" aria-label="Refresh price and availability" title="Refresh"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4.3h-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
                 <div><span class="fl">Vehicle Type</span>
                   <div class="seg" id="bVtSeg" role="radiogroup" aria-label="Vehicle Type"></div>
@@ -1177,14 +1207,13 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
                   <div class="rates" id="bRates"></div>
                   <p class="onlyc" id="bOnly" hidden></p></div>
                 <div id="bDT"></div>
-                <ul class="disc"><li id="bShare">Truck + Trailer, Trailer Only and Truck Only share the same spaces here, so their availability changes together.</li></ul>
-                </div><div class="bk-ft"><div class="spfoot"><span class="fl">Spaces</span>
+                <div class="spfoot"><span class="fl">Spaces</span>
                   <div class="step"><button type="button" id="bMi">−</button><span id="bSpn">1</span><button type="button" id="bPl">+</button></div></div>
                 <div class="avail" id="bAv"><i></i><span><b id="bAvn">169</b> available for these dates · <span id="bSel">1</span> selected</span></div>
-                <ul class="notes"><li>Truck + Trailer, Trailer Only and Truck Only share the same spaces here, so their availability changes together.</li><li>Selecting spaces doesn’t hold them. We recheck availability when you pay.</li></ul>
-              <div class="payline"><span id="bCalc">1 day × 1 space</span><b id="bTot">$20.00</b></div>
-                <p class="fine" id="bThen" style="margin:0" hidden></p>
-                <p class="fine" id="bFt1" style="margin:0">Tax added at payment · Free cancellation up to 2 hours before check-in</p>
+                <ul class="disc"><li id="bShare">Truck + Trailer, Trailer Only and Truck Only share the same spaces here, so their availability changes together.</li><li>Selecting spaces doesn’t hold them. We recheck availability when you pay.</li></ul>
+                <p class="fine" id="bThen" hidden></p>
+                <p class="fine" id="bFt1">Tax added at payment · Free cancellation up to 2 hours before check-in</p>
+                </div><div class="bk-ft"><div class="payline"><span id="bCalc">1 day × 1 space</span><b id="bTot">$20.00</b></div>
                 <button class="cta" id="bN1">Continue</button></div>
               </div>
 
@@ -1242,7 +1271,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
 
               <!-- 5 · done -->
               <div class="bk-b" id="b5" hidden><div class="bk-sc">
-                <div class="okart r5" id="bOkArt"><div class="okk">Booked</div><div class="gate" style="margin-top:6px">4417</div><button class="mini" style="margin-top:8px">Copy gate code</button><p class="sent">Also sent to alex.driver@example.com</p><p class="fine" style="margin:7px 0 0">Enter it at the keypad on the Santa Fe Ave gate, driver side.</p></div>
+                <div class="okart r5" id="bOkArt"><div class="okk">Booked</div><div class="gate" style="margin-top:6px">4417</div><button class="mini" style="margin-top:8px">Copy gate code</button><p class="sent">Also sent to alex.driver@example.com</p><p class="fine" style="margin:7px 0 0">Enter it at the keypad on the Santa Fe Ave gate,<br>driver side.</p></div>
                 <div class="errbox r5" id="bNoCode" hidden><b>Your spot is paid for. The gate code is on its way.</b>
                   <p>Codes normally land within a minute. If it is not here or in your email in five minutes, <b>call the lot at (213) 555-0148</b> and give them order <b>…239041</b> — they can let you in without it.</p>
                   <p style="margin:7px 0 0">We will email it to you the moment it lands. <b>Do not pay again.</b></p></div>
@@ -1278,7 +1307,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
                 </div>
                 <div class="gthere r5"><h3 style="margin:0 0 2px;font-size:13px">Getting There</h3>
                   <div class="srow"><span>Address</span><span id="bAddr">1942 S Santa Fe Ave, Los Angeles, CA 90021</span></div>
-                  <div class="srow"><span>Entrance</span><span>Santa Fe Ave gate · keypad on the driver side</span></div>
+                  <div class="srow"><span>Entrance</span><span>Santa Fe Ave gate<br>keypad on the driver side</span></div>
                   <div class="srow"><span>Gate Hours</span><span>Open 24 hours · Pacific time</span></div>
                   <div class="srow"><span>Lot Phone</span><span>(213) 555-0148</span></div>
                   <div class="gbtn"><button class="cta" data-route>Route to This Lot</button><button class="cta gh">Call the Lot</button></div></div>
@@ -2358,7 +2387,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
       <tr><td><code>10/10 Spots available</code> + 进度条</td><td><b>改</b>：<code>10 spaces left today</code></td><td>同通用搜索页 ③</td></tr>
       <tr><td><code>View More</code>（卡片里展开照片和设施）</td><td><b>删</b></td><td>点地图点打开的详情面板里就是同一份照片和设施，名字点了还能去 POI 页，等于三条路看同一样东西；卡片高度也不会忽高忽低</td></tr>
       <tr><td>设施标签 <code>+N more</code> / <code>Show less</code></td><td><b>改</b>：信息行最多 3 个</td><td>全部设施在详情面板里</td></tr>
-      <tr><td>点地图点 → 列表栏里的详情面板（<code>Back to results</code>、<code>GET DIRECTIONS</code>、<code>MORE DETAILS</code>）</td><td><b>保留</b></td><td>详情里的 <code>RESERVE NOW</code> 接下单抽屉第 ① 步。地图点不直接进付款：先看清是哪个场</td></tr>
+      <tr><td>点地图点 → 下单抽屉（地址、营业时间；有评价放 2 条）</td><td><b>改</b></td><td>可订场点图钉直接出第 ① 步，返回回列表。不出中间详情，不出 hover 卡片。没评价不留空块。（Amanda 12-02）</td></tr>
       <tr><td>排序 <code>Distance / Price / Spots open</code></td><td><b>保留</b>，<code>Spots open</code> 改叫 <code>Spaces Left</code></td><td>跟卡片上的 spaces left 用同一个词。Price 按搜索卡选的订法排（线上就是这样）</td></tr>
       <tr><td><code>Type a city, exit or truck stop</code> / <code>We can’t see your location…</code></td><td><b>保留原句</b></td><td></td></tr>
       <tr><td>标题 <code>· Tonight</code></td><td><b>改</b> <code>· Today</code></td><td>按 24 小时收费，不是按晚；搜索卡入住日已改成 Today / Tomorrow</td></tr>
@@ -3096,7 +3125,9 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
   var bStepN=1, bType='daily', bSp=1, bVt='TRUCK_TRAILER', bAuth=false;
   // 🔴 结构照 park 接口：车型只有三种（没有 Bobtail），而且 daily / monthly 是挂在【车型】上的，任一可为 null
   var LOTS=[
-    {n:'Aligned Pathways Parking', addr:'1942 S Santa Fe Ave, Los Angeles, CA 90021', lat:34.0310, lng:-118.2652, m:'I-110 · I-10 · Los Angeles, CA · 1.7 mi', left:169, tz:'PST', tzn:'Pacific', pp:'I-110 \u00b7 I-10 \u00b7 1.7 mi from you now.',
+    {n:'Aligned Pathways Parking', addr:'1942 S Santa Fe Ave, Los Angeles, CA 90021', lat:34.0310, lng:-118.2652, m:'I-110 · I-10 · Los Angeles, CA · 1.7 mi', left:169, tz:'PST', tzn:'Pacific', pp:'I-110 \u00b7 I-10 \u00b7 1.7 mi from you now.', score:'4.6', rn:38,
+     rv:[{q:'Gate code worked first try at 2am. Lot is paved and lit, no potholes. Plenty of room to swing a 53.', who:'Marcus R.', when:'2 weeks ago', stars:'\u2605\u2605\u2605\u2605\u2605'},
+         {q:'Easy in and out from the 10. No showers on site, so plan for that. Quiet overnight.', who:'D. Whitfield', when:'1 month ago', stars:'\u2605\u2605\u2605\u2605\u2606'}],
      vt:[{k:'TRUCK_TRAILER',l:'Truck + Trailer',d:20,m:199},
          {k:'TRAILER_ONLY', l:'Trailer Only',  d:17,m:169},
          {k:'TRUCK_ONLY',   l:'Truck Only',    d:15,m:149}]},
@@ -3117,7 +3148,9 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
     {n:'Assure Parking Secured Drop Yard 24/7', addr:'4800 Malone Rd, Memphis, TN 38118', lat:35.0614, lng:-89.9126, m:'Memphis, TN · gate code', left:100, tz:'CST', tzn:'Central', pp:'Memphis, TN.',
      vt:[{k:'TRUCK_TRAILER',l:'Truck + Trailer',d:20,m:null}]},
     // 6–14 · Dallas–Fort Worth 9 个可订场（park 详情接口 2026-11-24 的车型价）
-    {n:"SafeStop | 24/7 Secure Truck Parking", addr:'725 E Wintergreen Rd, Hutchins, TX 75141', m:"Exit 273, I-20, on I-45 \u00b7 Hutchins, TX \u00b7 37.9 mi", left:30, tz:'CST', tzn:'Central', pp:"Hutchins, TX.",
+    {n:"SafeStop | 24/7 Secure Truck Parking", addr:'725 E Wintergreen Rd, Hutchins, TX 75141', m:"Exit 273, I-20, on I-45 \u00b7 Hutchins, TX \u00b7 37.9 mi", left:30, tz:'CST', tzn:'Central', pp:"Hutchins, TX.", score:'4.8', rn:64,
+     rv:[{q:'Quiet overnight. The gate took the code the first time.', who:'Andre P.', when:'Nov 3', stars:'\u2605\u2605\u2605\u2605\u2605'},
+         {q:'Easy off 45, and the spot I paid for was actually open.', who:'Chris L.', when:'Oct 19', stars:'\u2605\u2605\u2605\u2605\u2606'}],
      vt:[{k:'TRUCK_TRAILER',l:'Truck + Trailer',d:26.5,m:null},
          {k:'TRUCK_ONLY',l:'Truck Only',d:26.5,m:null}]},
     {n:"Realize Truck Parking @ Hutchins, TX", addr:'2386 Fulghum Rd, Hutchins, TX 75141', m:"I-45 \u00b7 Hutchins, TX \u00b7 39.0 mi", left:325, tz:'CST', tzn:'Central', pp:"Hutchins, TX.",
@@ -3171,6 +3204,26 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
   function bPaint(){
     renderHrs('bHrs');
     document.getElementById('bLotN').textContent=bLot.n;
+    var pn=document.getElementById('bPlaceN'); if(pn) pn.textContent=bLot.n;
+    var pa=document.getElementById('bPlaceAddr'); if(pa) pa.textContent=bLot.addr||'';
+    var st=document.getElementById('bPlaceStar');
+    if(st){
+      var has=bLot.rv&&bLot.rv.length;
+      st.hidden=!has;
+      if(has) st.innerHTML='<span class="sc-r">'+bLot.score+'</span> · '+bLot.rn+' reviews';
+    }
+    var near=document.getElementById('bPlaceNear');
+    if(near){ var mi=(String(bLot.m||'').match(/[\d.]+\s*mi/)||[])[0]||''; near.textContent=mi; near.hidden=!mi; }
+    var meta=document.getElementById('bPlaceMeta'); if(meta&&st&&near) meta.hidden=st.hidden&&near.hidden;
+    var box=document.getElementById('bRv');
+    if(box){
+      var list=(bLot.rv||[]).slice(0,2);
+      box.hidden=!list.length;
+      function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+      box.innerHTML=list.map(function(r){
+        return '<div class="rv"><div class="rvh"><b>'+esc(r.who)+'</b><span class="stars sm">'+(r.stars||'')+'</span><em>'+esc(r.when)+'</em></div><p>'+esc(r.q)+'</p></div>';
+      }).join('');
+    }
     var ba=document.getElementById('bAddr'); if(ba) ba.textContent=bLot.addr||(bLot.pp||'').replace(/\.$/,'');
     document.getElementById('bLotM').textContent=bLot.m;
     var ok=false; bLot.vt.forEach(function(v){if(v.k===bVt) ok=true;});
@@ -3198,6 +3251,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
     SEQ.forEach(function(i){var el=document.getElementById('b'+i); if(el) el.hidden=(i!==n);});
     document.getElementById('bTtl').textContent =
       n===1?'Reserve a Spot':n===2?'Driver & Vehicle':n===4?'Payment':"You're Booked";
+    var pane=document.getElementById('pane-book'); if(pane) pane.classList.toggle('on1', n===1);
     bDots();
   }
   // 车辆卡：抽屉第 ② 步和整页 /book/vehicles 共用
@@ -3325,7 +3379,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
     var img=g('img'); img.className=(img.dataset.base||'pimg')+(fleet?' fleet':'');
     g('body').hidden=false; g('on').hidden=true;
     var oneClick = trialFresh && hasCard;   // 一键开试用：没用过试用 + 账号上有刚付那张卡（个人、车队都一样）
-    g('h').textContent = fleet ? 'Get Your Drivers Here with Truck Navigation' : 'Get Turn-by-Turn Truck Navigation to This Lot';
+    g('h').innerHTML = fleet ? 'Get Your Drivers Here with Truck Navigation' : (ids===PT.b ? 'Get Turn-by-Turn Truck Navigation<br>to This Lot' : 'Get Turn-by-Turn Truck Navigation to This Lot');
     g('p').textContent = fleet
       ? 'Send the route to this lot to your drivers\u2019 Trucker Path app. Truck-safe turn-by-turn, live tracking and dispatch for your fleet.'
       : (pp?pp+' ':'')+'Truck-safe routes around low bridges and weight limits, all the way to the gate.';
@@ -3335,7 +3389,7 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
     g('used').hidden = trialFresh;
     g('card').hidden = !oneClick;
     if(oneClick){ g('cta').textContent='Start My Free Trial';
-      g('terms').innerHTML=(fleet?'Start with 7 days free trial, then $79 per month for 1 operator and 3 driver seats.':'Start with 7 days free trial, then $29.99 per month.')+'<br>By continuing you agree to the Privacy Policy and Terms of Service.';
+      g('terms').innerHTML=(fleet?'Start with 7 days free trial, then $79 per month for 1 operator and 3 driver seats.':'Start with 7 days free trial, then $29.99 per month.')+(ids===PT.b?'<br>By continuing you agree to the<br>Privacy Policy and Terms of Service.':'<br>By continuing you agree to the Privacy Policy and Terms of Service.');
       g('nn').textContent=(ids===PT.m?'Not now':'Not now'); }
     else if(fleet){ g('cta').textContent='See Fleet Plans'; g('terms').innerHTML='From $79/month \u00b7 1 operator + 3 driver seats.';
       g('nn').textContent=(ids===PT.m?'Not now':'Not now'); }
@@ -3387,7 +3441,12 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
     bDonePaint();
     if(!on && bStepN>1) bShow(1);
   }
-  function bOpen(){document.getElementById(cur===8?'svList':'pane-list').hidden=true;document.getElementById('pane-book').hidden=false;bShow(1);bCalc();}
+  function bOpen(){
+    var det=document.getElementById('pane-det'); if(det) det.hidden=true;
+    document.getElementById(cur===8?'svList':'pane-list').hidden=true;
+    var pb=document.getElementById('pane-book'); pb.hidden=false; bShow(1); bCalc();
+    var sc=pb.querySelector('#b1 .bk-sc'); if(sc) sc.scrollTop=0;
+  }
   function bClose(){document.getElementById('pane-book').hidden=true;document.getElementById(cur===8?'svList':'pane-list').hidden=false;}
   document.addEventListener('click',function(e){ var d=e.target.closest('[data-drw]'); if(d){ bLot=LOTS[+d.dataset.drw||0]; bPaint(); bOpen(); } });
   document.getElementById('bBack').addEventListener('click',function(){
@@ -3804,9 +3863,9 @@ body[data-dev="phone"] .appget-qr,body[data-dev="phone"] .appget-sms{display:non
         arr.forEach(function(c){ box.appendChild(c); });
       });
     }); })();
-  // ── 地图价签：选中对应的卡（滚到它、亮一下），不直接进付款 ──
+  // ── 可订场图钉：直接出下单抽屉（地址、营业时间、有评价放 2 条）。免费点没有 data-pick，不进抽屉 ──
   document.addEventListener('click',function(e){ var p=e.target.closest('[data-pick]'); if(!p) return;
-    if(cur===0){ openDet(p.dataset.pick); return; }
+    if(cur===0||cur===8){ var lot=LOTS[+p.dataset.pick]; if(!lot) return; bLot=lot; bPaint(); bOpen(); return; }
     var scope=document.querySelector('[data-sc="'+cur+'"]'); if(!scope) return;
     var pb=document.getElementById('pane-book'); if(pb&&!pb.hidden) bClose();
     var btns=[].slice.call(scope.querySelectorAll('.lc-pb[data-drw="'+p.dataset.pick+'"]')).filter(function(b){return b.offsetParent;});
